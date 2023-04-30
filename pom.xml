@@ -11,11 +11,25 @@
 
     <build>
         <plugins>
+            <!--            <plugin>-->
+            <!--                <artifactId>maven-compiler-plugin</artifactId>-->
+            <!--                <configuration>-->
+            <!--                    <source>1.8</source>-->
+            <!--                    <target>1.8</target>-->
+            <!--                </configuration>-->
+            <!--            </plugin>-->
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
+                    <source>19</source>
+                    <target>19</target>
+                    <!-- must have this arg to use new preview feature -->
+                    <compilerArgs>
+                        <arg>
+                            --enable-preview
+                        </arg>
+                    </compilerArgs>
                 </configuration>
             </plugin>
         </plugins>

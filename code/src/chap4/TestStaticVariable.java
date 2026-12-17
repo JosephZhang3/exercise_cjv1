@@ -1,3 +1,5 @@
+package chap4;
+
 public class TestStaticVariable {
     public static void main(String[] args) throws NoSuchFieldException, IllegalAccessException {
         StaticVariable sv = new StaticVariable();

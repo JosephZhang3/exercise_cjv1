@@ -9,6 +9,18 @@
     <version>0.0.1</version>
     <packaging>jar</packaging>
 
+    <properties>
+        <kotlin.version>1.6.0</kotlin.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>cglib</groupId>
+            <artifactId>cglib</artifactId>
+            <version>3.3.0</version>
+        </dependency>
+    </dependencies>
+
     <build>
         <plugins>
             <!--            <plugin>-->
@@ -19,17 +31,66 @@
             <!--                </configuration>-->
             <!--            </plugin>-->
             <plugin>
+                <groupId>org.jetbrains.kotlin</groupId>
+                <artifactId>kotlin-maven-plugin</artifactId>
+                <version>${kotlin.version}</version>
+                <executions>
+                    <execution>
+                        <id>compile</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirs>
+                                <source>code/src</source>
+                                <source>target/generated-sources/annotations</source>
+                            </sourceDirs>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>test-compile</id>
+                        <phase>test-compile</phase>
+                        <goals>
+                            <goal>test-compile</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <languageVersion>1.6</languageVersion>
+                </configuration>
+            </plugin>
+            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>compile</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>testCompile</id>
+                        <phase>test-compile</phase>
+                        <goals>
+                            <goal>testCompile</goal>
+                        </goals>
+                    </execution>
+                </executions>
                 <configuration>
-                    <source>19</source>
-                    <target>19</target>
+                    <source>8</source>
+                    <target>8</target>
+<!--                    <outputDirectory>-->
+<!--                        target/classes-->
+<!--                    </outputDirectory>-->
                     <!-- must have this arg to use new preview feature -->
-                    <compilerArgs>
-                        <arg>
-                            --enable-preview
-                        </arg>
-                    </compilerArgs>
+<!--                    <compilerArgs>-->
+<!--                        <arg>-->
+<!--                            &#45;&#45;enable-preview-->
+<!--                        </arg>-->
+<!--                    </compilerArgs>-->
                 </configuration>
             </plugin>
         </plugins>

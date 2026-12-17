@@ -1,0 +1,135 @@
+23768
+2023-04-30T09:05:13.370135500Z
+19.0.1+10-21
+
+#1 "main"
+      java.base/jdk.internal.misc.Unsafe.park(Native Method)
+      java.base/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+      java.base/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire(AbstractQueuedSynchronizer.java:717)
+      java.base/java.util.concurrent.locks.AbstractQueuedSynchronizer.tryAcquireSharedNanos(AbstractQueuedSynchronizer.java:1074)
+      java.base/java.util.concurrent.CountDownLatch.await(CountDownLatch.java:276)
+      java.base/java.util.concurrent.ThreadPerTaskExecutor.awaitTermination(ThreadPerTaskExecutor.java:181)
+      java.base/java.util.concurrent.ThreadPerTaskExecutor.awaitTermination(ThreadPerTaskExecutor.java:195)
+      java.base/java.util.concurrent.ThreadPerTaskExecutor.close(ThreadPerTaskExecutor.java:212)
+      java21_virtual_thread.EchoServer.main(EchoServer.java:51)
+
+#8 "Reference Handler"
+      java.base/java.lang.ref.Reference.waitForReferencePendingList(Native Method)
+      java.base/java.lang.ref.Reference.processPendingReferences(Reference.java:245)
+      java.base/java.lang.ref.Reference$ReferenceHandler.run(Reference.java:207)
+
+#9 "Finalizer"
+      java.base/java.lang.Object.wait0(Native Method)
+      java.base/java.lang.Object.wait(Object.java:366)
+      java.base/java.lang.Object.wait(Object.java:339)
+      java.base/java.lang.ref.NativeReferenceQueue.await(NativeReferenceQueue.java:48)
+      java.base/java.lang.ref.ReferenceQueue.remove0(ReferenceQueue.java:158)
+      java.base/java.lang.ref.NativeReferenceQueue.remove(NativeReferenceQueue.java:89)
+      java.base/java.lang.ref.Finalizer$FinalizerThread.run(Finalizer.java:173)
+
+#10 "Signal Dispatcher"
+
+#11 "Attach Listener"
+      java.base/java.lang.Thread.getStackTrace(Thread.java:2550)
+      java.base/jdk.internal.vm.ThreadDumper.dumpThread(ThreadDumper.java:162)
+      java.base/jdk.internal.vm.ThreadDumper.lambda$dumpThreads$0(ThreadDumper.java:155)
+      java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+      java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1006)
+      java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+      java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+      java.base/java.util.stream.StreamSpliterators$WrappingSpliterator.forEachRemaining(StreamSpliterators.java:310)
+      java.base/java.util.stream.Streams$ConcatSpliterator.forEachRemaining(Streams.java:734)
+      java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+      java.base/jdk.internal.vm.ThreadDumper.dumpThreads(ThreadDumper.java:155)
+      java.base/jdk.internal.vm.ThreadDumper.dumpThreads(ThreadDumper.java:151)
+      java.base/jdk.internal.vm.ThreadDumper.dumpThreadsToFile(ThreadDumper.java:117)
+      java.base/jdk.internal.vm.ThreadDumper.dumpThreads(ThreadDumper.java:67)
+
+#27 "Notification Thread"
+
+#29 "Common-Cleaner"
+      java.base/jdk.internal.misc.Unsafe.park(Native Method)
+      java.base/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+      java.base/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1759)
+      java.base/java.lang.ref.ReferenceQueue.await(ReferenceQueue.java:71)
+      java.base/java.lang.ref.ReferenceQueue.remove0(ReferenceQueue.java:143)
+      java.base/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:218)
+      java.base/jdk.internal.ref.CleanerImpl.run(CleanerImpl.java:140)
+      java.base/java.lang.Thread.run(Thread.java:1589)
+      java.base/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:186)
+
+#32 "Read-Poller"
+      java.base/sun.nio.ch.WEPoll.wait(Native Method)
+      java.base/sun.nio.ch.WEPollPoller.poll(WEPollPoller.java:65)
+      java.base/sun.nio.ch.Poller.poll(Poller.java:363)
+      java.base/sun.nio.ch.Poller.pollLoop(Poller.java:270)
+      java.base/java.lang.Thread.run(Thread.java:1589)
+      java.base/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:186)
+
+#33 "Read-Updater"
+      java.base/jdk.internal.misc.Unsafe.park(Native Method)
+      java.base/java.util.concurrent.locks.LockSupport.park(LockSupport.java:371)
+      java.base/java.util.concurrent.LinkedTransferQueue$Node.block(LinkedTransferQueue.java:470)
+      java.base/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3744)
+      java.base/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3689)
+      java.base/java.util.concurrent.LinkedTransferQueue.awaitMatch(LinkedTransferQueue.java:669)
+      java.base/java.util.concurrent.LinkedTransferQueue.xfer(LinkedTransferQueue.java:616)
+      java.base/java.util.concurrent.LinkedTransferQueue.take(LinkedTransferQueue.java:1286)
+      java.base/sun.nio.ch.Poller.updateLoop(Poller.java:286)
+      java.base/java.lang.Thread.run(Thread.java:1589)
+      java.base/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:186)
+
+#34 "Write-Poller"
+      java.base/sun.nio.ch.WEPoll.wait(Native Method)
+      java.base/sun.nio.ch.WEPollPoller.poll(WEPollPoller.java:65)
+      java.base/sun.nio.ch.Poller.poll(Poller.java:363)
+      java.base/sun.nio.ch.Poller.pollLoop(Poller.java:270)
+      java.base/java.lang.Thread.run(Thread.java:1589)
+      java.base/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:186)
+
+#35 "Write-Updater"
+      java.base/jdk.internal.misc.Unsafe.park(Native Method)
+      java.base/java.util.concurrent.locks.LockSupport.park(LockSupport.java:371)
+      java.base/java.util.concurrent.LinkedTransferQueue$Node.block(LinkedTransferQueue.java:470)
+      java.base/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3744)
+      java.base/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3689)
+      java.base/java.util.concurrent.LinkedTransferQueue.awaitMatch(LinkedTransferQueue.java:669)
+      java.base/java.util.concurrent.LinkedTransferQueue.xfer(LinkedTransferQueue.java:616)
+      java.base/java.util.concurrent.LinkedTransferQueue.take(LinkedTransferQueue.java:1286)
+      java.base/sun.nio.ch.Poller.updateLoop(Poller.java:286)
+      java.base/java.lang.Thread.run(Thread.java:1589)
+      java.base/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:186)
+
+#30 "virtual-read" virtual
+      java.base/jdk.internal.vm.Continuation.yield(Continuation.java:357)
+      java.base/java.lang.VirtualThread.yieldContinuation(VirtualThread.java:370)
+      java.base/java.lang.VirtualThread.park(VirtualThread.java:499)
+      java.base/java.lang.System$2.parkVirtualThread(System.java:2606)
+      java.base/jdk.internal.misc.VirtualThreads.park(VirtualThreads.java:54)
+      java.base/java.util.concurrent.locks.LockSupport.park(LockSupport.java:369)
+      java.base/sun.nio.ch.Poller.poll2(Poller.java:139)
+      java.base/sun.nio.ch.Poller.poll(Poller.java:102)
+      java.base/sun.nio.ch.Poller.poll(Poller.java:87)
+      java.base/sun.nio.ch.NioSocketImpl.park(NioSocketImpl.java:175)
+      java.base/sun.nio.ch.NioSocketImpl.park(NioSocketImpl.java:196)
+      java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:304)
+      java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:340)
+      java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:789)
+      java.base/java.net.Socket$SocketInputStream.read(Socket.java:1025)
+      java.base/sun.nio.cs.StreamDecoder.readBytes(StreamDecoder.java:333)
+      java.base/sun.nio.cs.StreamDecoder.implRead(StreamDecoder.java:376)
+      java.base/sun.nio.cs.StreamDecoder.lockedRead(StreamDecoder.java:219)
+      java.base/sun.nio.cs.StreamDecoder.read(StreamDecoder.java:173)
+      java.base/java.io.InputStreamReader.read(InputStreamReader.java:189)
+      java.base/java.io.BufferedReader.fill(BufferedReader.java:161)
+      java.base/java.io.BufferedReader.implReadLine(BufferedReader.java:371)
+      java.base/java.io.BufferedReader.readLine(BufferedReader.java:348)
+      java.base/java.io.BufferedReader.readLine(BufferedReader.java:437)
+      java21_virtual_thread.EchoServer.lambda$main$0(EchoServer.java:43)
+      java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:577)
+      java.base/java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture.run(ThreadPerTaskExecutor.java:352)
+      java.base/java.lang.VirtualThread.run(VirtualThread.java:287)
+      java.base/java.lang.VirtualThread$VThreadContinuation.lambda$new$0(VirtualThread.java:174)
+      java.base/jdk.internal.vm.Continuation.enter0(Continuation.java:327)
+      java.base/jdk.internal.vm.Continuation.enter(Continuation.java:320)
+

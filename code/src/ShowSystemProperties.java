@@ -1,6 +1,4 @@
-package powerful_skills;
-
-public class Normal {
+public class ShowSystemProperties {
 
     public static void main(String[] args) {
         // 查看JDK指令位数 32bit/64bit

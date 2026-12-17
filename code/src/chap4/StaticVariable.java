@@ -1,3 +1,5 @@
+package chap4;
+
 public class StaticVariable {
 
     public static int a = 1;

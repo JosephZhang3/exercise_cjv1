@@ -10,7 +10,7 @@ import java.util.Date;
  * 内部类
  * Created by Jianghao Zhang on 2017/5/16.
  */
-public class InnerClassTest {
+public class MemberInnerClassTest {
     public static void main(String[] args) {
         TalkingClock clock = new TalkingClock(10000, true);
         clock.start();
@@ -36,11 +36,12 @@ class TalkingClock {
         t.start();
     }
 
+    // 成员内部类
     private class TimePrinter implements ActionListener {
         public void actionPerformed(ActionEvent event) {
             Date now = new Date();
             System.out.println("At the tone,the time is " + now);
-            //内部类对象可以直接访问外部类对象的私有域，语句被编译后实际上类似  if(talkingClock.beep)
+            //内部类对象可以直接访问外部类对象的私有域，比如这里的beep字段，语句被编译后实际上类似  if(talkingClock.beep)
             if (beep) {
                 Toolkit.getDefaultToolkit().beep();
                 System.out.println("beeped one time!");
